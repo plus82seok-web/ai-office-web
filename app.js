@@ -586,7 +586,7 @@
     if (!items.length || !state.session) return Promise.resolve();
     var ids = items.map(function (i) { return i.id; }).filter(Boolean);
     if (!ids.length) return Promise.resolve();
-    var payload = ids.length === 1 ? { id: ids[0], ids: ids } : { ids: ids };
+    var payload = ids.length === 1 ? { id: ids[0] } : { ids: ids };
     return apiFetch('/api/muse-chat/ack', {
       method: 'POST',
       body: JSON.stringify(payload)
