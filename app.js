@@ -988,6 +988,8 @@
           setAuthMessage('이 계정은 비서실에 허용되지 않았어요. 등록된 계정으로 로그인해 주세요.', true);
         } else if (res.status === 401) {
           setAuthMessage('Google 로그인 정보를 확인하지 못했어요. 다시 시도해 주세요.', true);
+        } else if (res.status === 503) {
+          setAuthMessage('로그인 서버가 아직 준비되지 않았어요 (503). 서버 설정을 확인해 주세요.', true);
         } else {
           setAuthMessage('로그인에 실패했어요 (' + res.status + '). 잠시 후 다시 시도해 주세요.', true);
         }
