@@ -768,6 +768,13 @@
     return '메타 뮤즈';
   }
 
+  function autoResizeComposer(el) {
+    if (!el) return;
+    el.style.height = 'auto';
+    var next = Math.min(el.scrollHeight, 128);
+    el.style.height = Math.max(44, next) + 'px';
+  }
+
   function updateOfficePlaceholder() {
     els.officeInput.placeholder = targetWho(state.office.target) + '에게 한 번 물어보세요';
   }
@@ -792,6 +799,7 @@
       if (!item.message && !item.topic) item.message = text;
       mergeItem(state.office.items, item);
       els.officeInput.value = '';
+      autoResizeComposer(els.officeInput);
       renderOffice();
       scrollToEnd(els.officeThread, true);
     }).catch(function (err) {
@@ -867,6 +875,7 @@
       }
       mergeItem(state.room.items, item);
       els.roomInput.value = '';
+      autoResizeComposer(els.roomInput);
       renderRoom();
       scrollToEnd(els.roomThread, true);
       pollFeed();
@@ -1012,6 +1021,22 @@
 
     els.officeForm.addEventListener('submit', handleOfficeSubmit);
     els.roomForm.addEventListener('submit', handleRoomSubmit);
+
+    els.officeInput.addEventListener('input', function () { autoResizeComposer(els.officeInput); });
+    els.roomInput.addEventListener('input', function () { autoResizeComposer(els.roomInput); });
+
+    els.officeInput.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
+        ev.preventDefault();
+        handleOfficeSubmit(ev);
+      }
+    });
+    els.roomInput.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) {
+        ev.preventDefault();
+        handleRoomSubmit(ev);
+      }
+    });
 
     els.modeToggle.addEventListener('click', function (ev) {
       var b = ev.target.closest('.mode-btn');
